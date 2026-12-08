@@ -1,0 +1,39 @@
+{
+  "name": "incident-desk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Incident response, on-call and status pages in one small app. Alerts in, incidents out, humans (and agents) in the loop.",
+  "type": "module",
+  "bin": {
+    "ir": "./src/cli/ir.ts"
+  },
+  "scripts": {
+    "dev": "node --run dev:server & vite",
+    "dev:server": "tsx watch src/server/index.ts",
+    "build": "vite build",
+    "start": "tsx src/server/index.ts",
+    "ir": "tsx src/cli/ir.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && vue-tsc --noEmit -p tsconfig.web.json"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "express": "^5.3.0",
+    "vue": "^3.5.47",
+    "vue-router": "^4.6.5",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.1"
+  }
+}
